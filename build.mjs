@@ -48,7 +48,7 @@ function inlineSafe(js) {
 // ---- 스타일 ----
 
 async function styles() {
-  let css = readFileSync(join(root, 'src/styles.css'), 'utf8');
+  let css = readFileSync(join(root, 'src/styles.css'), 'utf8').replace(/\r\n/g, '\n');
   const m = css.match(/\/\*@dark\n([\s\S]*?)@\*\//);
   if (!m) throw new Error('styles.css: /*@dark … @*/ 블록이 없어요');
   const dark = m[1];
